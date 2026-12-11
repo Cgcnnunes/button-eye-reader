@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.5
+
+- Rename the PR workflow and its required check to **PR validation**, matching the other
+  repositories, and name every workflow job and step for clearer Actions logs.
+- Document the **Protect main** ruleset: 2 approvals, squash only, PR validation required and an
+  admin bypass.
+
 ## 0.6.4
 
 - Replace the caregiver footer helper sentence with fixed-height, scrollable speech and action/error

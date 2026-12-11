@@ -9,8 +9,10 @@ Configure these in GitHub; hooks and YAML do not configure server-side settings:
 
 - `main` is the default branch.
 - Squash merging only; squash subject equals the validated PR title.
-- Main ruleset: PR required, `validate` from **Execute PR Validation**, up-to-date branch, linear
-  history, no force pushes/deletion; approvals as appropriate.
+- Main ruleset **Protect main**: PR required with 2 approvals, squash merges only, the **PR
+  validation** check required, no force pushes/deletion. The repository admin may bypass it, which
+  is how a sole maintainer merges. PR validation itself requires an up-to-date branch and a linear
+  feature history.
 - Allow authorized TEST tag/prerelease creation and PROD release updates.
 - Protect existing release tags against rewriting/deletion.
 - `test` environment permits main; `production` permits `v*` tags only.
@@ -100,11 +102,11 @@ workflow definitions.
 
 ## Runs and recovery
 
-| Workflow              | Validation                                   | Concurrency                                       |
-| --------------------- | -------------------------------------------- | ------------------------------------------------- |
-| Execute PR Validation | Code plus PR policy; PR events only          | New run cancels older run for the same PR         |
-| Deploy to TEST        | Code plus merged-release policy; main pushes | Serial TEST queue; no cancellation of active runs |
-| Deploy to PROD        | TEST provenance/artifact, no rebuild         | Separate serial PROD queue                        |
+| Workflow       | Validation                                   | Concurrency                                       |
+| -------------- | -------------------------------------------- | ------------------------------------------------- |
+| PR validation  | Code plus PR policy; PR events only          | New run cancels older run for the same PR         |
+| Deploy to TEST | Code plus merged-release policy; main pushes | Serial TEST queue; no cancellation of active runs |
+| Deploy to PROD | TEST provenance/artifact, no rebuild         | Separate serial PROD queue                        |
 
 Each deployment queue accepts up to 100 waiting runs; excess runs are canceled. Queue order is by
 entry, not guaranteed merge/dispatch order. TEST does not wait for a separate validation workflow.
